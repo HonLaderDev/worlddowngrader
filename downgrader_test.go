@@ -3,8 +3,8 @@ package worlddowngrader
 import (
 	"testing"
 
-	"github.com/Yeah114/worlddowngrader/blockdowngrader"
-	"github.com/Yeah114/worlddowngrader/itemdowngrader"
+	"github.com/RedLaderDev/worlddowngrader/blockdowngrader"
+	"github.com/RedLaderDev/worlddowngrader/itemdowngrader"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -31,6 +31,19 @@ func TestBlockDowngraderToVersion(t *testing.T) {
 	downgraded := blockdowngrader.DowngradeToVersion(state, "1.19.70.26")
 	assert.Equal(t, "minecraft:red_wool", downgraded.Name)
 	assert.Equal(t, map[string]any{}, downgraded.Properties)
+}
+
+func TestBlockDowngraderFlattenedSkipsInvalidValue(t *testing.T) {
+	state := blockdowngrader.BlockState{
+		Name:       "minecraft:colored_torch_blue",
+		Properties: map[string]any{},
+		Version:    blockVersion(1, 21, 30, 24),
+	}
+	downgraded := blockdowngrader.DowngradeToVersion(state, "1.21.20.24")
+	assert.Equal(t, "minecraft:colored_torch_bp", downgraded.Name)
+	assert.Equal(t, map[string]any{
+		"color_bit": byte(0),
+	}, downgraded.Properties)
 }
 
 func TestItemDowngraderRemappedMeta(t *testing.T) {

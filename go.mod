@@ -1,4 +1,4 @@
-module github.com/Yeah114/worlddowngrader
+module github.com/RedLaderDev/worlddowngrader
 
 go 1.19
 

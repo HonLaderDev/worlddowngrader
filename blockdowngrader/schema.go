@@ -106,7 +106,11 @@ func (s schema) applyPropertyUnflattened(info schemaFlattenInfo, name string, pr
 			break
 		}
 	}
-	properties[info.FlattenedProperty] = parseFlattenedValue(flattenedValue, info.FlattenedPropertyType)
+	flattenedProperty, ok := tryParseFlattenedValue(flattenedValue, info.FlattenedPropertyType)
+	if !ok {
+		return name, properties, false
+	}
+	properties[info.FlattenedProperty] = flattenedProperty
 	return nameFromFlattenInfo(info), properties, true
 }
 
@@ -131,23 +135,39 @@ func nameFromFlattenInfo(info schemaFlattenInfo) string {
 }
 
 func parseFlattenedValue(value, valueType string) any {
+	parsed, ok := tryParseFlattenedValue(value, valueType)
+	if ok {
+		return parsed
+	}
+
+	switch valueType {
+	case "int":
+		panic(fmt.Errorf("invalid flattened int value %q", value))
+	case "byte":
+		panic(fmt.Errorf("invalid flattened byte value %q", value))
+	default:
+		panic(fmt.Errorf("unsupported flattened property type: %v", valueType))
+	}
+}
+
+func tryParseFlattenedValue(value, valueType string) (any, bool) {
 	switch valueType {
 	case "", "string":
-		return value
+		return value, true
 	case "int":
 		v, err := strconv.Atoi(value)
 		if err != nil {
-			panic(fmt.Errorf("invalid flattened int value %q: %w", value, err))
+			return nil, false
 		}
-		return int32(v)
+		return int32(v), true
 	case "byte":
 		v, err := strconv.Atoi(value)
 		if err != nil {
-			panic(fmt.Errorf("invalid flattened byte value %q: %w", value, err))
+			return nil, false
 		}
-		return byte(v)
+		return byte(v), true
 	default:
-		panic(fmt.Errorf("unsupported flattened property type: %v", valueType))
+		return nil, false
 	}
 }
 

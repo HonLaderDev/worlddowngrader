@@ -3,7 +3,7 @@ package blockdowngrader
 import (
 	"fmt"
 
-	"github.com/Yeah114/worlddowngrader/define"
+	"github.com/RedLaderDev/worlddowngrader/define"
 )
 
 // schemaModel represents the schema for loading block state downgrade data from a JSON file.

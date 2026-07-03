@@ -3,7 +3,7 @@ package itemdowngrader
 import (
 	"fmt"
 
-	"github.com/Yeah114/worlddowngrader/define"
+	"github.com/RedLaderDev/worlddowngrader/define"
 )
 
 // Item holds the data that identifies an item. It is implemented by ItemMeta.

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/Yeah114/worlddowngrader/define"
+	"github.com/RedLaderDev/worlddowngrader/define"
 )
 
 // Block holds the data that identifies a block. It is implemented by BlockState

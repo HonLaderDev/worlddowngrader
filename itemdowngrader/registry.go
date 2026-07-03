@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Yeah114/worlddowngrader/define"
+	"github.com/RedLaderDev/worlddowngrader/define"
 )
 
 var (
