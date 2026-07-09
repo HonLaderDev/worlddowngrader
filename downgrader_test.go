@@ -3,8 +3,8 @@ package worlddowngrader
 import (
 	"testing"
 
-	"github.com/RedLaderDev/worlddowngrader/blockdowngrader"
-	"github.com/RedLaderDev/worlddowngrader/itemdowngrader"
+	"github.com/HonLaderDev/worlddowngrader/blockdowngrader"
+	"github.com/HonLaderDev/worlddowngrader/itemdowngrader"
 	"github.com/stretchr/testify/assert"
 )
 
